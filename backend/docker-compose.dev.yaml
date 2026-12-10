@@ -13,7 +13,7 @@ services:
     volumes:
       - ./container:/container
       - /container/.venv
-      - ../.vscode-server/backend:/root/.vscode-server
+      - vscode-server-backend:/root/.vscode-server
 
     
     labels:
@@ -34,5 +34,5 @@ services:
     #   - email_app_password.json
 
 
-
-
+volumes:
+  vscode-server-backend:
