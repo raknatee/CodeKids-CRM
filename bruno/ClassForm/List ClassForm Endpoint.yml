@@ -1,0 +1,30 @@
+info:
+  name: List ClassForm Endpoint
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/backend/class-form/list?skip=0&limit=20&student_id=S2400"
+  params:
+    - name: skip
+      value: "0"
+      type: query
+    - name: limit
+      value: "20"
+      type: query
+    - name: student_id
+      value: S2400
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
