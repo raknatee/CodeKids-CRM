@@ -1,0 +1,24 @@
+info:
+  name: Delete ClassForm Endpoint
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/backend/class-form?class_form_id=REPLACE_WITH_CLASS_FORM_ID"
+  params:
+    - name: class_form_id
+      value: REPLACE_WITH_CLASS_FORM_ID
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

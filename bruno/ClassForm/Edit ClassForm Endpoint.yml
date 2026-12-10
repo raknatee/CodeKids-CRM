@@ -1,0 +1,41 @@
+info:
+  name: Edit ClassForm Endpoint
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/backend/class-form?class_form_id=REPLACE_WITH_CLASS_FORM_ID"
+  params:
+    - name: class_form_id
+      value: REPLACE_WITH_CLASS_FORM_ID
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+        "teacher_name": "ครูพี่เฟิร์ส",
+        "teacher_id": "T001",
+        "course": "PrePython",
+        "class_id": "PP-2026-12",
+        "session_number": 3,
+        "student_name": "น้องเอ",
+        "student_id": "S2400",
+        "payment_date": "2026-12-07T00:00:00.000Z",
+        "student_engagement_score": 8,
+        "learnings": "ใช้ loop วาดรูปได้",
+        "portfolio_link": "https://scratch.mit.edu/projects/000000",
+        "self_engagement_score": 10
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
