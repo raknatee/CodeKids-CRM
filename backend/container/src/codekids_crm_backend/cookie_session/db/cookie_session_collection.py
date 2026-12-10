@@ -9,4 +9,7 @@ class CookieSessionCollection:
     def get_collection()->Collection[CookieSessionSchema]:
         return get_database()['cookie_session']
     
-    
+    @staticmethod
+    def add_cookie_session_doc(session: CookieSessionSchema)->bool:
+        CookieSessionCollection.get_collection().insert_one(session)
+        return True
