@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import re
 import uuid
 
 from pymongo.collection import Collection
@@ -48,7 +49,7 @@ class CustomerRepository:
         search: str | None = None,) -> tuple[int, list[CustomerOut]]:
         query: dict = {}
         if search:
-            regex = {"$regex": search, "$options": "i"}
+            regex = {"$regex": re.escape(search), "$options": "i"}
             query["$or"] = [
                 {"first_name": regex},
                 {"last_name": regex},
@@ -68,7 +69,7 @@ class CustomerRepository:
         return total, list(cursor)
 
     def replace(self, uid: str, payload: CustomerReplace) -> CustomerOut:
-        update_fields: dict = {**payload, "update_at": datetime.now(timezone.utc)}
+        update_fields: dict = {**payload, "updated_at": datetime.now(timezone.utc)}
 
         doc = self._collection.find_one_and_update(
             {"uid": uid},
