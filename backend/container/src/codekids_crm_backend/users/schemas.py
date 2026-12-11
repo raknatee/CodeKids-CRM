@@ -10,6 +10,7 @@ class UserCreate(TypedDict):
     role: Role
     name: NotRequired[str | None]
     is_active: NotRequired[bool]
+    # raknatee: is_active is not good for user please use status with Enum instead
 
 class UserReplace(UserCreate):
     """ใช้กับ PUT ไม่รวม google_sub/last_login_at"""
