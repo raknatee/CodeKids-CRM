@@ -1,7 +1,7 @@
 <template>
   <tr class="customer-row">
     <td class="customer-row__cell">
-      <RouterLink :to="`/customers/${customer.uid}`" class="customer-row__name">{{ fullName }}</RouterLink>
+      <RouterLink :to="{ path: '/customer', query: { uid: customer.uid } }" class="customer-row__name">{{ fullName }}</RouterLink>
       <span v-if="customer.codekids_id" class="customer-row__sub">{{ customer.codekids_id }}</span>
     </td>
     <td class="customer-row__cell">{{ customer.nickname || "—" }}</td>

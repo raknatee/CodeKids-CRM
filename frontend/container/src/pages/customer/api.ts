@@ -64,14 +64,48 @@ export function toCustomerCreatePayload({ identity, location, background, leadIn
   };
 }
 
-export async function createCustomer(payload: CustomerCreatePayload): Promise<CustomerOut> {
-  const res = await fetch(CUSTOMER_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+// Reverse of toCustomerCreatePayload, to fill the form when editing. Missing keys come back as undefined.
+export function toCustomerForm(customer: CustomerOut): CustomerForm {
+  return {
+    identity: {
+      codeKidsId: customer.codekids_id ?? "",
+      nickname: customer.nickname ?? "",
+      firstName: customer.first_name ?? "",
+      lastName: customer.last_name ?? "",
+      email: customer.email ?? "",
+      phone: customer.phone ?? "",
+      dateOfBirth: customer.dob?.slice(0, 10) ?? null, // backend returns a datetime, the picker wants yyyy-mm-dd
+    },
+    location: { district: customer.district ?? "", city: customer.city ?? "" },
+    background: {
+      education: customer.education ?? "",
+      workplace: customer.workplace ?? "",
+      codingExperience: customer.experience ?? null,
+    },
+    leadInfo: {
+      status: customer.lead_status ?? "NEW_LEAD",
+      reason: customer.why_codekids ?? null,
+      notes: customer.notes ?? "",
+    },
+  };
+}
+
+async function request(url: string, init: RequestInit = {}): Promise<CustomerOut> {
+  const res = await fetch(url, { ...init, headers: { "Content-Type": "application/json" } });
   if (!res.ok) {
-    throw new Error(`Save failed (${res.status}): ${await res.text()}`);
+    throw new Error(`Request failed (${res.status}): ${await res.text()}`);
   }
   return res.json();
+}
+
+export function getCustomer(uid: string): Promise<CustomerOut> {
+  return request(`${CUSTOMER_URL}?${new URLSearchParams({ uid })}`);
+}
+
+export function createCustomer(payload: CustomerCreatePayload): Promise<CustomerOut> {
+  return request(CUSTOMER_URL, { method: "POST", body: JSON.stringify(payload) });
+}
+
+export function updateCustomer(uid: string, payload: CustomerCreatePayload): Promise<CustomerOut> {
+  return request(`${CUSTOMER_URL}?${new URLSearchParams({ uid })}`, { method: "PUT", body: JSON.stringify(payload) });
 }
