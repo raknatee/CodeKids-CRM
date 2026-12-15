@@ -59,6 +59,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import GoogleSignIn from "./components/google-sign-in/index.vue";
+import { googleTokenLogin } from "vue3-google-login"
+
 
 const isLoading = ref(false);
 const errorMessage = ref("");
@@ -68,7 +70,8 @@ async function handleGoogleLogin(): Promise<void> {
   isLoading.value = true;
 
   try {
-    window.location.href = "/api/auth/google";
+    const ggResponse = await googleTokenLogin({'clientId': "xxx"})
+    // TODO: raknatee
   } catch (err) {
     errorMessage.value = "Failed to start Google sign-in. Please try again.";
   } finally {
