@@ -4,20 +4,13 @@ from pathlib import Path
 
 from fastapi import HTTPException, status
 
+from codekids_crm_backend.pkg.secret_loader import load_secret
+
 API_KEY_FILE = Path("/run/secrets/api_key.txt")
 
 
-@cache
-def load_api_key() -> str | None:
-    try:
-        key = API_KEY_FILE.read_text().strip()
-    except OSError:
-        return None
-    return key or None
-
-
 def check_api_key(key: str) -> bool:
-    expected = load_api_key()
+    expected = load_secret(API_KEY_FILE)
     if not expected or not key:
         return False
     # constant-time compare so response timing does not leak the key
