@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import GoogleSignIn from "./components/google-sign-in/index.vue";
-import { googleTokenLogin } from "vue3-google-login"
+import { googleOneTap } from "vue3-google-login"
 
 
 const isLoading = ref(false);
@@ -70,7 +70,8 @@ async function handleGoogleLogin(): Promise<void> {
   isLoading.value = true;
 
   try {
-    const ggResponse = await googleTokenLogin({'clientId': "xxx"})
+    const ggResponse = await googleOneTap({'clientId': "xxx"})
+    ggResponse['credential']
     // TODO: raknatee
   } catch (err) {
     errorMessage.value = "Failed to start Google sign-in. Please try again.";

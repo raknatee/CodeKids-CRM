@@ -18,7 +18,7 @@ from codekids_crm_backend.app_user.google_login_handler import (
 
 google_login_router = APIRouter()
 
-GOOGLE_WEBHOOK_PATH = "/api/backend/google_login"
+GOOGLE_LOGIN_PATH = "/api/backend/google_login"
 
 SESSION_COOKIE_NAME = "session_id"
 SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 7  # 7 days
@@ -28,7 +28,7 @@ LOGIN_SUCCESS_REDIRECT = "/"
 class GGClientId(TypedDict):
     client_id: str
 
-@google_login_router.get(GOOGLE_WEBHOOK_PATH)
+@google_login_router.get(GOOGLE_LOGIN_PATH)
 def ask_for_client_id()->GGClientId:
     return {"client_id": load_google_credential()["client_id"]}
 
@@ -36,7 +36,7 @@ def ask_for_client_id()->GGClientId:
 class GoogleLoginRequest(TypedDict):
     id_token: str
 
-@google_login_router.post(f"{GOOGLE_WEBHOOK_PATH}")
+@google_login_router.post(f"{GOOGLE_LOGIN_PATH}")
 def google_login(
     glr: GoogleLoginRequest,
 ) -> RedirectResponse:
