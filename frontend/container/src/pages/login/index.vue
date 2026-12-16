@@ -53,6 +53,7 @@ import { ref } from "vue";
 import GoogleSignIn from "./components/google-sign-in/index.vue";
 import GetGoogleCredential from "./components/fetch-custom-data/get-google-credential.vue";
 import { googleOneTap } from "vue3-google-login"
+import { callAPI } from "../../pkg/apiHelper.ts";
 
 
 const isLoading = ref(false);
@@ -70,12 +71,18 @@ async function handleGoogleLogin(): Promise<void> {
 
   try {
     const ggResponse = await googleOneTap({ 'clientId': ggClientId.value })
-    console.log(ggResponse['credential'])
+    submitCredentialToBackend(ggResponse['credential'])
   } catch (err) {
     errorMessage.value = "Failed to start Google sign-in. Please try again.";
   } finally {
     isLoading.value = false;
   }
+}
+
+const submitCredentialToBackend = async (token: string) =>{
+  await callAPI("/api/backend/google_login", "POST", {
+    "id_token": token
+  })
 }
 
 

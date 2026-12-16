@@ -48,7 +48,6 @@ class GoogleLoginHandler:
     @staticmethod
     def login_with_google(id_token: str) -> GoogleLoginResult:
         email = _verify_google_email(id_token)
-
         user = UserCollection.get_user_doc_by_email(email)
         if user is None:
             raise UserNotFoundError(f"no user is registered with email={email}")
