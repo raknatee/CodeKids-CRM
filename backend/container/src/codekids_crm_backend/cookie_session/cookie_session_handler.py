@@ -24,6 +24,11 @@ class CookieSessionHandler:
             "hashed_session_id": hashed_session_id,
         }
 
+    @staticmethod
+    def get_user_id(session_id: str)->str|None:
+        hashed_session_id = hash_function(session_id)
+        return CookieSessionCollection.get_user_id(hashed_session_id)
+
 
 class ReturnedCookie(TypedDict):
     session_id: str

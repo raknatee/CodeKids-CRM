@@ -3,7 +3,7 @@ from __future__ import annotations
 import hmac
 from typing import Annotated, TypedDict
 
-from fastapi import APIRouter, Cookie, Form, HTTPException, Request, status
+from fastapi import APIRouter, Cookie, Form, HTTPException, Request, Response, status
 from fastapi.responses import RedirectResponse
 
 from codekids_crm_backend.app_user.app_user_handler import (
@@ -39,7 +39,7 @@ class GoogleLoginRequest(TypedDict):
 @google_login_router.post(f"{GOOGLE_LOGIN_PATH}")
 def google_login(
     glr: GoogleLoginRequest,
-) -> RedirectResponse:
+) -> Response:
 
     try:
         result = GoogleLoginHandler.login_with_google(glr["id_token"])
@@ -58,9 +58,7 @@ def google_login(
             detail="this account has been deactivated",
         ) from exc
 
-    response = RedirectResponse(
-        url=LOGIN_SUCCESS_REDIRECT, status_code=status.HTTP_303_SEE_OTHER
-    )
+    response = Response()
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=result["session_id"],
