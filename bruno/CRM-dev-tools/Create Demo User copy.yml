@@ -1,11 +1,11 @@
 info:
-  name: Untitled
+  name: Create Demo User copy
   type: http
-  seq: 1
+  seq: 2
 
 http:
   method: POST
-  url: http://localhost/api/backend/dev_tool/add_demo_user
+  url: http://localhost/api/backend/dev_tool/force_login
   body:
     type: json
     data: |-
