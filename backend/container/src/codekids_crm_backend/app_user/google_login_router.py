@@ -62,7 +62,6 @@ def google_login(
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=result["session_id"],
-        max_age=SESSION_COOKIE_MAX_AGE,
         path="/",
         httponly=True
     )
