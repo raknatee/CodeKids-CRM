@@ -21,7 +21,6 @@ google_login_router = APIRouter()
 GOOGLE_LOGIN_PATH = "/api/backend/google_login"
 
 SESSION_COOKIE_NAME = "session_id"
-SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 7  # 7 days
 LOGIN_SUCCESS_REDIRECT = "/"
 
 
