@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from secrets import token_urlsafe
 from typing import TypedDict
 
@@ -17,7 +18,8 @@ class CookieSessionHandler:
 
         CookieSessionCollection.add_cookie_session_doc({
             "hashed_session_id": hashed_session_id,
-            "user_id": user_id
+            "user_id": user_id,
+            "created_time": datetime.now(timezone.utc)
         })
         return {
             "session_id": session_id,
