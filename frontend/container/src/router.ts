@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import ClassForm from "./pages/class-form/index.vue";
+import { meRoutes } from "./pages/me/meRouter.ts";
 const routes = [
   { path: '/', component: ()=>import('./pages/Home.vue') },
   { path: '/about', component: ()=>import('./pages/about.vue') },
@@ -8,6 +9,7 @@ const routes = [
   { path: "/customer", component: ()=>import("./pages/customer/index.vue")},
   { path: "/customers", component: ()=>import("./pages/customers/index.vue")},
   { path: "/class-form", name: "class-form", component: ClassForm },
+  ...meRoutes
 ]
 
 export const router = createRouter({
