@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-import hmac
-from typing import Annotated, TypedDict
+from typing import TypedDict
 
-from fastapi import APIRouter, Cookie, Form, HTTPException, Request, Response, status
-from fastapi.responses import RedirectResponse
+from fastapi import APIRouter, HTTPException, Response, status
 
 from codekids_crm_backend.app_user.app_user_handler import (
     UserDeactivatedError,
@@ -21,8 +19,6 @@ google_login_router = APIRouter()
 GOOGLE_LOGIN_PATH = "/api/backend/google_login"
 
 SESSION_COOKIE_NAME = "session_id"
-SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 7  # 7 days
-LOGIN_SUCCESS_REDIRECT = "/"
 
 
 class GGClientId(TypedDict):
@@ -62,7 +58,6 @@ def google_login(
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=result["session_id"],
-        max_age=SESSION_COOKIE_MAX_AGE,
         path="/",
         httponly=True
     )
