@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/backend/class-form/list?skip=0&limit=20&student_id=S2400"
+  url: "{{baseUrl}}/api/backend/class-form/list?skip=0&limit=20&student_id=S2400&teacher_id=T001&class_id=PP-2026-12"
   params:
     - name: skip
       value: "0"
@@ -15,6 +15,12 @@ http:
       type: query
     - name: student_id
       value: S2400
+      type: query
+    - name: teacher_id
+      value: T001
+      type: query
+    - name: class_id
+      value: PP-2026-12
       type: query
   auth: inherit
 
