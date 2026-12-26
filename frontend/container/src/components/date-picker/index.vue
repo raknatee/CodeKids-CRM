@@ -1,28 +1,33 @@
 <template>
   <div ref="rootRef" style="position: relative">
-    <button
-      type="button"
+    <input
+      type="text"
+      inputmode="numeric"
+      placeholder="dd/mm/yyyy"
+      v-model="text"
       :style="{
         width: '100%',
-        textAlign: 'left',
+        boxSizing: 'border-box',
         borderRadius: '0.5rem',
         border: `1px solid ${isTriggerHover ? '#9ca3af' : '#d1d5db'}`,
         backgroundColor: '#f9fafb',
         padding: '0.625rem 0.875rem',
         fontSize: '0.875rem',
-        color: modelValue ? '#111827' : '#9ca3af',
-        cursor: 'pointer',
+        color: '#111827',
         transition: 'border-color 0.15s ease',
       }"
-      @click="open = !open"
+      @change="handleTyped"
+      @focus="open = true"
+      @click="open = true"
+      @keydown.tab="open = false"
+      @keydown.esc="open = false"
       @mouseenter="isTriggerHover = true"
       @mouseleave="isTriggerHover = false"
-    >
-      {{ modelValue ? formatDisplay(modelValue) : "dd/mm/yyyy" }}
-    </button>
+    />
 
     <div
       v-if="open"
+      @click.prevent
       style="
         position: absolute;
         top: calc(100% + 0.5rem);
@@ -64,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 const props = defineProps<{
   modelValue: string | null;
@@ -80,6 +85,14 @@ const isTriggerHover = ref(false);
 const hoveredDate = ref<string | null>(null);
 const today = new Date();
 const viewDate = ref(props.modelValue ? new Date(props.modelValue) : new Date(today));
+
+// The box keeps its own text, so re-renders (popup, hover) don't wipe what is being typed.
+const text = ref("");
+watch(
+  () => props.modelValue,
+  (value) => (text.value = value ? formatDisplay(value) : ""),
+  { immediate: true },
+);
 
 const weekdayLabels = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -144,8 +157,21 @@ function formatDisplay(value: string): string {
 }
 
 function select(date: Date): void {
-    emit("update:modelValue", date.toLocaleDateString("sv-SE")); // local yyyy-mm-dd
+  emit("update:modelValue", date.toLocaleDateString("sv-SE")); // local yyyy-mm-dd
   open.value = false;
+}
+
+// Accepts dd/mm/yyyy (or - and .). The year range rejects typos and Buddhist-era years like 2558.
+function handleTyped(): void {
+  const match = text.value.trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  const [day, month, year] = match ? match.slice(1).map(Number) : [0, 0, 0];
+  const date = new Date(year, month - 1, day);
+  if (year >= 1900 && year <= 2100 && date.getMonth() === month - 1 && date.getDate() === day) {
+    viewDate.value = date;
+    emit("update:modelValue", date.toLocaleDateString("sv-SE"));
+  } else {
+    text.value = props.modelValue ? formatDisplay(props.modelValue) : ""; // invalid: put the old date back
+  }
 }
 
 function handleClickOutside(event: MouseEvent): void {
