@@ -10,15 +10,13 @@
       <Location v-model="location" />
       <Background v-model="background" />
       <LeadInfo v-model="leadInfo" />
-      <SocialAccounts v-model="socialAccounts" />
-      <Relationship v-model="relationships" />
     </div>
 
     <div style="display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem">
       <button
         v-if="uid"
         type="button"
-        :disabled="saving"
+        :disabled="saving || !ready"
         :style="{
           marginRight: 'auto',
           borderRadius: '0.5rem',
@@ -28,7 +26,7 @@
           padding: '0.625rem 1.5rem',
           fontSize: '0.875rem',
           fontWeight: 600,
-          cursor: saving ? 'not-allowed' : 'pointer',
+          cursor: saving || !ready ? 'not-allowed' : 'pointer',
           transition: 'background-color 0.15s ease',
         }"
         @click="remove"
@@ -42,16 +40,16 @@
       <span v-if="errorMessage" style="font-size: 0.875rem; color: #b91c1c">{{ errorMessage }}</span>
       <button
         type="button"
-        :disabled="saving"
+        :disabled="saving || !ready"
         :style="{
           borderRadius: '0.5rem',
           border: 'none',
-          backgroundColor: saving ? '#9ca3af' : isSaveHover ? '#1d4ed8' : '#2563eb',
+          backgroundColor: saving || !ready ? '#9ca3af' : isSaveHover ? '#1d4ed8' : '#2563eb',
           color: '#ffffff',
           padding: '0.625rem 1.5rem',
           fontSize: '0.875rem',
           fontWeight: 600,
-          cursor: saving ? 'not-allowed' : 'pointer',
+          cursor: saving || !ready ? 'not-allowed' : 'pointer',
           transition: 'background-color 0.15s ease',
         }"
         @click="save"
@@ -73,8 +71,6 @@ import CustomerIdentity from "./components/customer-identity/index.vue";
 import Location from "./components/location/index.vue";
 import Background from "./components/background/index.vue";
 import LeadInfo from "./components/lead-info/index.vue";
-import SocialAccounts from "./components/social-accounts/index.vue";
-import Relationship from "./components/relationship/index.vue";
 import CustomerHistory from "./components/customer-history/index.vue";
 import { createCustomer, deleteCustomer, getCustomer, toCustomerCreatePayload, toCustomerForm, updateCustomer } from "./api";
 import type {
@@ -82,8 +78,6 @@ import type {
   CustomerLocation,
   CustomerBackground,
   LeadInfo as LeadInfoType,
-  SocialAccount,
-  Relationship as RelationshipType,
 } from "./types";
 
 const emptyIdentity = (): CustomerIdentityType => ({
@@ -106,15 +100,11 @@ const emptyLeadInfo = (): LeadInfoType => ({
   reason: null,
   notes: "",
 });
-const emptySocialAccounts = (): SocialAccount[] => [{ id: crypto.randomUUID(), platform: null, userId: "" }];
-const emptyRelationships = (): RelationshipType[] => [{ id: crypto.randomUUID(), type: null, name: "" }];
 
 const identity = ref(emptyIdentity());
 const location = ref(emptyLocation());
 const background = ref(emptyBackground());
 const leadInfo = ref(emptyLeadInfo());
-const socialAccounts = ref(emptySocialAccounts());
-const relationships = ref(emptyRelationships());
 
 const route = useRoute();
 const router = useRouter();
@@ -125,6 +115,8 @@ const studentId = ref("");
 
 const formKey = ref(0);
 const saving = ref(false);
+// True only once the form holds what it should, so Save cannot overwrite a record with a blank form.
+const ready = ref(false);
 const isSaveHover = ref(false);
 const isDeleteHover = ref(false);
 const savedUid = ref<string | null>(null);
@@ -135,8 +127,6 @@ function resetForm() {
   location.value = emptyLocation();
   background.value = emptyBackground();
   leadInfo.value = emptyLeadInfo();
-  socialAccounts.value = emptySocialAccounts();
-  relationships.value = emptyRelationships();
   formKey.value++;
 }
 
@@ -145,9 +135,12 @@ async function loadCustomer() {
   errorMessage.value = null;
   studentId.value = "";
   resetForm();
-  if (!uid.value) return;
+  const requested = uid.value;
+  ready.value = !requested;
+  if (!requested) return;
   try {
-    const customer = await getCustomer(uid.value);
+    const customer = await getCustomer(requested);
+    if (requested !== uid.value) return; // moved to another customer meanwhile
     const form = toCustomerForm(customer);
     identity.value = form.identity;
     location.value = form.location;
@@ -155,7 +148,9 @@ async function loadCustomer() {
     leadInfo.value = form.leadInfo;
     studentId.value = customer.codekids_id ?? "";
     formKey.value++;
+    ready.value = true;
   } catch (error) {
+    if (requested !== uid.value) return;
     errorMessage.value = error instanceof Error ? error.message : String(error);
   }
 }
