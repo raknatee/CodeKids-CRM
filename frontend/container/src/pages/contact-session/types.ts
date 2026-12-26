@@ -5,6 +5,7 @@ export type ContactType = "INBOUND_ADS" | "INBOUND_ORGANIC" | "OUTBOUND_FOLLOWUP
 export type Requirement =
   | "TRIAL"
   | "CONSULT_CODING"
+  | "ONLINE_CLASS"
   | "ENTREPRENEUR_CAMP"
   | "TECHZANIA_CAMP"
   | "AI_CAMP"

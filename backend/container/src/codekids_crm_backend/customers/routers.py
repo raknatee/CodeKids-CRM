@@ -34,6 +34,15 @@ def get_why_codekids_options_endpoint() -> WhyCodeKidsResponse:
             ]
     }
 
+@customer_router.get(f"{customer_basepath}/list", response_model=CustomerListOut)
+def list_customer_endpoint(
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+    search: str | None = Query(default=None),
+    repo: CustomerRepository = Depends(get_repository), ) -> dict:
+    total, items = repo.list(skip=skip, limit=limit, search=search)
+    return {"total": total, "items": items}
+
 @customer_router.get(customer_basepath, response_model=CustomerOut)
 def get_customer_endpoint(
     uid: str,
