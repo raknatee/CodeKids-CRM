@@ -38,6 +38,7 @@
         Delete
       </button>
       <span v-if="savedUid" style="font-size: 0.875rem; color: #15803d">Saved customer {{ savedUid }}</span>
+      <RouterLink v-if="savedUid" :to="{ path: '/contact-session', query: { internal_id: savedUid } }" style="font-size: 0.875rem">Add contact session</RouterLink>
       <span v-if="errorMessage" style="font-size: 0.875rem; color: #b91c1c">{{ errorMessage }}</span>
       <button
         type="button"

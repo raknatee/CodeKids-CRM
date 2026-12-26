@@ -19,6 +19,7 @@ defineEmits<{
 const options = [
   { label: "TRIAL", value: "TRIAL" },
   { label: "CONSULT_CODING", value: "CONSULT_CODING" },
+  { label: "ONLINE_CLASS", value: "ONLINE_CLASS" },
   { label: "ENTREPRENEUR_CAMP", value: "ENTREPRENEUR_CAMP" },
   { label: "TECHZANIA_CAMP", value: "TECHZANIA_CAMP" },
   { label: "AI_CAMP", value: "AI_CAMP" },
