@@ -19,7 +19,7 @@ import { computed, reactive, watch } from "vue";
 import LeadStatusRadio from "./components/lead-status-radio/index.vue";
 import WhyCodekidsDropdown from "./components/why-codekids-dropdown/index.vue";
 import NotesInputFill from "./components/notes-input-fill/index.vue";
-import type { LeadInfo, LeadReason, LeadStatus } from "../../types";
+import type { LeadInfo, LeadReason } from "../../types";
 
 const props = defineProps<{
   modelValue: LeadInfo;
