@@ -5,10 +5,10 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/backend/customer?uid=REPLACE_WITH_CUSTOMER_UID"
+  url: "{{baseUrl}}/api/backend/customer?uid={{customer_uid}}"
   params:
     - name: uid
-      value: REPLACE_WITH_CUSTOMER_UID
+      value: "{{customer_uid}}"
       type: query
   auth: inherit
 

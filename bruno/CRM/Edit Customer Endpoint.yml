@@ -5,30 +5,30 @@ info:
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/backend/customer?uid=e4e5504b-c2f9-4699-ac07-098fd48c08dd"
+  url: "{{baseUrl}}/api/backend/customer?uid={{customer_uid}}"
   params:
     - name: uid
-      value: e4e5504b-c2f9-4699-ac07-098fd48c08dd
+      value: "{{customer_uid}}"
       type: query
   body:
     type: json
     data: |-
       {
-        "codekids_id": "",
+        "codekids_id": "S2400",
         "first_name": "{{customer_firstname}}",
         "last_name": "{{customer_lastname}}",
-        "nickname": "",
-        "dob": "2026-08-24T08:26:37.964Z",
-        "email": "",
-        "phone": "",
-        "district": "",
-        "city": "",
-        "education": "",
-        "workplace": "",
-        "lead_status": "NEW_LEAD",
-        "experience": null,
-        "notes": "",
-        "why_codekids": ""
+        "nickname": "Poon",
+        "dob": "2015-03-14",
+        "email": null,
+        "phone": "0800000000",
+        "district": null,
+        "city": "Bangkok",
+        "education": null,
+        "workplace": null,
+        "lead_status": "OLD_CUSTOMER",
+        "experience": "NEVER",
+        "notes": null,
+        "why_codekids": "ADS"
       }
   auth: inherit
 

@@ -10,21 +10,21 @@ http:
     type: json
     data: |-
       {
-        "codekids_id": "",
+        "codekids_id": null,
         "first_name": "{{customer_firstname}}",
         "last_name": "{{customer_lastname}}",
-        "nickname": "",
-        "dob": "2026-08-24T08:26:37.964Z",
-        "email": "",
-        "phone": "",
-        "district": "",
-        "city": "",
-        "education": "",
-        "workplace": "",
+        "nickname": "Poon",
+        "dob": "2015-03-14",
+        "email": null,
+        "phone": "0800000000",
+        "district": null,
+        "city": "Bangkok",
+        "education": null,
+        "workplace": null,
         "lead_status": "NEW_LEAD",
-        "experience": null,
-        "notes": "",
-        "why_codekids": ""
+        "experience": "NEVER",
+        "notes": null,
+        "why_codekids": "ADS"
       }
   auth: inherit
 
@@ -32,6 +32,10 @@ runtime:
   variables:
     - name: baseUrl
       value: http://localhost
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) bru.setVar("customer_uid", res.getBody().uid);
 
 settings:
   encodeUrl: true

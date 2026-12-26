@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/backend/customer?uid=e4e5504b-c2f9-4699-ac07-098fd48c08dd"
+  url: "{{baseUrl}}/api/backend/customer?uid={{customer_uid}}"
   params:
     - name: uid
-      value: e4e5504b-c2f9-4699-ac07-098fd48c08dd
+      value: "{{customer_uid}}"
       type: query
   auth: inherit
 
