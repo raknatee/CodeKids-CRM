@@ -144,7 +144,7 @@ function formatDisplay(value: string): string {
 }
 
 function select(date: Date): void {
-  emit("update:modelValue", date.toISOString().slice(0, 10));
+    emit("update:modelValue", date.toLocaleDateString("sv-SE")); // local yyyy-mm-dd
   open.value = false;
 }
 
